@@ -53,7 +53,7 @@ function createClient(fetcher: typeof fetch) {
 		baseUrl: "https://example.test/uat-middleware",
 		clientId: "client-id",
 		clientSecret: "client-secret",
-		facility: { id: "FID-47-115477-9" },
+		facility: { id: "FID-47-115477-9", type: "fr-code" },
 		fetch: fetcher,
 	});
 }

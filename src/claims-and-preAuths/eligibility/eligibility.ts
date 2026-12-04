@@ -148,7 +148,7 @@ export class Eligibility {
 	 *   .getPatientBenefitsCoverage({
 	 *     accessToken: token.access_token,
 	 *     patientId: "CR2594484249725-2",
-	 *     facility: { id: "FID-47-115307-8" },
+	 *     facility: { id: "FID-47-115307-8", type: "fr-code" },
 	 *   });
 	 *
 	 * const parentCodes = benefits.results?.map(

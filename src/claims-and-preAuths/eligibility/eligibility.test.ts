@@ -61,7 +61,7 @@ function createClient(fetcher: typeof fetch) {
 		baseUrl: "https://example.test/uat-middleware",
 		clientId: "client-id",
 		clientSecret: "client-secret",
-		facility: { id: "FID-47-115307-8" },
+		facility: { id: "FID-47-115307-8", type: "fr-code" },
 		fetch: fetcher,
 	});
 }
@@ -156,6 +156,7 @@ describe("claimsAndPreAuths.eligibility", () => {
 			identificationType: "ClientRegistry ID",
 			facility: {
 				id: "FID-47-115307-8",
+				type: "fr-code",
 			},
 		});
 

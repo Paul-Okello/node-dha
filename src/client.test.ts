@@ -54,7 +54,10 @@ const paginatedBody = {
 describe("createDhaClient facility", () => {
 	it("sends the client facility on facility-scoped eligibility calls", async () => {
 		const { requestHeaders, fetcher } = createMockFetch(paginatedBody);
-		const client = createClient(fetcher, { id: "FID-47-115307-8" });
+		const client = createClient(fetcher, {
+			id: "FID-47-115307-8",
+			type: "fr-code",
+		});
 
 		await client.claimsAndPreAuths.eligibility.getPatientBenefitInterventions({
 			accessToken: "access-token",
@@ -71,7 +74,10 @@ describe("createDhaClient facility", () => {
 			policy_number: "POL-POMSF-0098231",
 			principal_cr_id: "CR2594484249725-2",
 		});
-		const client = createClient(fetcher, { id: "FID-47-115307-8" });
+		const client = createClient(fetcher, {
+			id: "FID-47-115307-8",
+			type: "fr-code",
+		});
 
 		await client.claimsAndPreAuths.billing.setEffectiveCoverage({
 			accessToken: "access-token",
@@ -86,12 +92,15 @@ describe("createDhaClient facility", () => {
 
 	it("lets a per-call facility override the client facility", async () => {
 		const { requestHeaders, fetcher } = createMockFetch(paginatedBody);
-		const client = createClient(fetcher, { id: "FID-47-115307-8" });
+		const client = createClient(fetcher, {
+			id: "FID-47-115307-8",
+			type: "fr-code",
+		});
 
 		await client.claimsAndPreAuths.eligibility.getPatientBenefitInterventions({
 			accessToken: "access-token",
 			patientId: "CR2594484249725-2",
-			facility: { id: "FID-47-108576-7" },
+			facility: { id: "FID-47-108576-7", type: "fr-code" },
 		});
 
 		expect(requestHeaders[0]?.get("X-Facility-Id")).toBe("FID-47-108576-7");
@@ -103,7 +112,10 @@ describe("createDhaClient facility", () => {
 			expires_in: 3600,
 			token_type: "Bearer",
 		});
-		const client = createClient(fetcher, { id: "FID-47-115307-8" });
+		const client = createClient(fetcher, {
+			id: "FID-47-115307-8",
+			type: "fr-code",
+		});
 
 		await client.auth.authenticate();
 
@@ -113,7 +125,10 @@ describe("createDhaClient facility", () => {
 
 	it("sends the client facility on operations that do not document it", async () => {
 		const { requestHeaders, fetcher } = createMockFetch([]);
-		const client = createClient(fetcher, { id: "FID-47-115307-8" });
+		const client = createClient(fetcher, {
+			id: "FID-47-115307-8",
+			type: "fr-code",
+		});
 
 		await client.claimsAndPreAuths.eligibility.getPatientUtilizationBalances({
 			accessToken: "access-token",

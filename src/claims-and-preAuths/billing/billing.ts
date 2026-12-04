@@ -123,7 +123,7 @@ export class Billing {
 	 *   consentToken: "MJD3MYN5R7",
 	 *   policyNumber: "POL-POMSF-0098231",
 	 *   principalCrId: "CR2594484249725-2",
-	 *   facility: { id: "FID-47-115307-8" },
+	 *   facility: { id: "FID-47-115307-8", type: "fr-code" },
 	 * });
 	 * ```
 	 */

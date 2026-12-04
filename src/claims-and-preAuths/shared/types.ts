@@ -3,8 +3,7 @@
  * `X-Facility-Id-Type` headers.
  *
  * The reference currently documents `fr-code` as the only supported identifier
- * type. The property is optional because `fr-code` is also the sensible default
- * when a facility identifier is supplied.
+ * type. Both properties are required.
  */
 export interface FacilityContext {
 	/**
@@ -15,7 +14,8 @@ export interface FacilityContext {
 	id: string;
 
 	/**
-	 * SDK sends `fr-code`.
+	 * Type of identifier supplied in {@link FacilityContext.id}. Only `fr-code` is
+	 * currently documented as supported.
 	 */
 	type: string;
 }
