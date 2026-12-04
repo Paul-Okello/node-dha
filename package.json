@@ -2,6 +2,8 @@
 	"name": "node-dha",
 	"version": "0.1.0",
 	"description": "Type-safe Bun/TypeScript SDK for Afya Connect / DHA APIs",
+	"author": "Paul Ochieng",
+	"license": "MIT",
 	"keywords": [
 		"dha",
 		"afya-connect",
@@ -31,6 +33,7 @@
 	},
 	"files": [
 		"dist",
+		"LICENSE",
 		"README.md"
 	],
 	"sideEffects": false,
@@ -38,7 +41,7 @@
 		"node": ">=20"
 	},
 	"scripts": {
-		"build": "rm -rf dist && bun build ./src/index.ts --outdir dist --target node --format esm --external zod && tsc -p tsconfig.build.json",
+		"build": "rm -rf dist && bun build ./src/index.ts --outdir dist --target node --format esm --external zod && tsc -p tsconfig.build.json && bun scripts/add-js-extensions.ts dist",
 		"typecheck": "tsc --noEmit",
 		"test": "bun test",
 		"lint": "biome check src",

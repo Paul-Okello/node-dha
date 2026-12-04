@@ -98,3 +98,7 @@ bun run format
 
 This project uses [Bun](https://bun.com), TypeScript strict mode, Zod response
 validation, and Biome formatting/linting.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
