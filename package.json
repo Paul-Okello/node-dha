@@ -1,0 +1,57 @@
+{
+	"name": "node-dha",
+	"version": "0.1.0",
+	"description": "Type-safe Bun/TypeScript SDK for Afya Connect / DHA APIs",
+	"keywords": [
+		"dha",
+		"afya-connect",
+		"kenya",
+		"sha",
+		"eclaims",
+		"fhir",
+		"health",
+		"typescript"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Paul-Okello/node-dha.git"
+	},
+	"homepage": "https://github.com/Paul-Okello/node-dha#readme",
+	"bugs": {
+		"url": "https://github.com/Paul-Okello/node-dha/issues"
+	},
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist",
+		"README.md"
+	],
+	"sideEffects": false,
+	"engines": {
+		"node": ">=20"
+	},
+	"scripts": {
+		"build": "rm -rf dist && bun build ./src/index.ts --outdir dist --target node --format esm --external zod && tsc -p tsconfig.build.json",
+		"typecheck": "tsc --noEmit",
+		"test": "bun test",
+		"lint": "biome check src",
+		"format": "biome format --write src",
+		"check": "bun run typecheck && bun run lint",
+		"prepublishOnly": "bun run check && bun test && bun run build"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.9",
+		"@types/bun": "^1.4.5",
+		"typescript": "^7"
+	},
+	"dependencies": {
+		"zod": "^4.6.7"
+	}
+}

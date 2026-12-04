@@ -1,0 +1,23 @@
+import { Authentication } from "./auth/authentication";
+import { ClaimsAndPreAuths } from "./claims-and-preAuths/claims-and-pre-auths";
+import type { DhaConfig } from "./config";
+import { defineConfig } from "./config";
+import { HttpClient } from "./core/http-client";
+import { SharedHealthRecord } from "./shr/shared-health-record";
+
+export class DhaClient {
+	readonly http: HttpClient;
+	readonly auth: Authentication;
+	readonly claimsAndPreAuths: ClaimsAndPreAuths;
+	readonly shr: SharedHealthRecord;
+
+	constructor(input: DhaConfig) {
+		const config = defineConfig(input);
+
+		this.http = new HttpClient(config);
+
+		this.auth = new Authentication(this.http, config);
+		this.claimsAndPreAuths = new ClaimsAndPreAuths(this.http);
+		this.shr = new SharedHealthRecord(this.http);
+	}
+}
