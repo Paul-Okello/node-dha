@@ -160,8 +160,6 @@ export interface ResubmitClaimLineParams
  *
  * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
  * @throws {DhaNetworkError} When the request cannot reach DHA.
- * @throws {DhaResponseValidationError} When a successful response does not match
- * the documented success schema.
  */
 export async function addClaimLine(
 	http: HttpClient,
@@ -205,8 +203,6 @@ export async function addClaimLine(
  *
  * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
  * @throws {DhaNetworkError} When the request cannot reach DHA.
- * @throws {DhaResponseValidationError} When a successful response does not match
- * the documented success schema.
  */
 export async function editClaimLine(
 	http: HttpClient,
@@ -245,8 +241,6 @@ export async function editClaimLine(
  *
  * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
  * @throws {DhaNetworkError} When the request cannot reach DHA.
- * @throws {DhaResponseValidationError} When a successful response does not match
- * the documented success schema.
  */
 export async function removeClaimLine(
 	http: HttpClient,
@@ -284,8 +278,6 @@ export async function removeClaimLine(
  *
  * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
  * @throws {DhaNetworkError} When the request cannot reach DHA.
- * @throws {DhaResponseValidationError} When a successful response does not match
- * the documented success schema.
  */
 export async function resubmitClaimLine(
 	http: HttpClient,

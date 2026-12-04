@@ -9,7 +9,7 @@ import { z } from "zod";
  * The portal marks all three properties as not required, so all three are
  * optional here.
  */
-export const shrErrorSchema = z.object({
+export const shrErrorSchema = z.looseObject({
 	error: z.string().optional(),
 	message: z.string().optional(),
 	trace_id: z.string().optional(),

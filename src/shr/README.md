@@ -444,12 +444,7 @@ status without updating its description is a compile-time error.
 ### Example
 
 ```ts
-import {
-	DhaApiError,
-	DhaNetworkError,
-	DhaResponseValidationError,
-	shrSchemas,
-} from "@crucibel/node-dha";
+import { DhaApiError, DhaNetworkError, shrSchemas } from "@crucibel/node-dha";
 
 try {
 	await client.shr.consent.listOpenVisits({
@@ -470,11 +465,6 @@ try {
 		);
 	} else if (error instanceof DhaNetworkError) {
 		console.error("The API could not be reached", error.originalError);
-	} else if (error instanceof DhaResponseValidationError) {
-		console.error(
-			"A successful response did not match the schema",
-			error.responseBody,
-		);
 	} else {
 		throw error;
 	}
@@ -517,9 +507,10 @@ are specific enough to express.
 - **Enumerations are literal unions.** See [Enumerations](#enumerations).
 - **Documented error bodies are validated.** Each operation validates its error body
   against its own schema and exposes the typed result as `DhaApiError.parsedError`.
-- **Response enumerations are enforced.** `visit_type` in the consent responses must be
-  `OP` or `IP`. A different value raises a `DhaResponseValidationError`, which includes
-  the raw body.
+- **Response mismatches never fail a successful call.** `visit_type` in the consent
+  responses is documented as `OP` or `IP`. When DHA returns another value, the SDK
+  returns the body as DHA sent it and calls `onResponseIssue` with the
+  `DhaResponseValidationError`.
 
 ## Enumerations
 
@@ -599,12 +590,13 @@ A `200` from `submitBundle` means the bundle was accepted and queued. DHA valida
 contents asynchronously and can still reject them. Confirm through `callbackUrl`, or
 look up each resource identifier with `getPatientRecords`.
 
-### 5. Success bodies keep only documented members
+### 5. Success bodies keep every member
 
-The consent and label success bodies are typed objects, so the parsed result keeps only
-the members the reference documents. Unknown members are dropped from the parsed value.
-The FHIR search results are the exception: their unknown members are preserved. Error
-bodies are always preserved in `DhaApiError.responseBody`.
+Success bodies keep every member DHA sends. The members the reference documents are
+typed. Members the SDK does not name are preserved as returned, so a new member is
+available without an SDK change. If a documented member has an unexpected type, the
+whole body is returned unchanged and `onResponseIssue` is called. Error bodies are
+always preserved in `DhaApiError.responseBody`.
 
 ### 6. Some responses have no published example
 

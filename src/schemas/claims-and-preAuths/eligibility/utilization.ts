@@ -1,10 +1,11 @@
+import { numericLike } from "../shared/numeric";
 import { z } from "zod";
 import { detailedEligibilityErrorSchema } from "./shared";
 
 /**
  * Usage within an intermediate utilization period.
  */
-export const intermediatePeriodUsageSchema = z.object({
+export const intermediatePeriodUsageSchema = z.looseObject({
 	individualMaxDuringPeriod: z.number().int().optional(),
 	individualUtilisedDuringPeriod: z.number().int().optional(),
 	lastUsageDate: z.string().optional(),
@@ -14,31 +15,31 @@ export const intermediatePeriodUsageSchema = z.object({
 /**
  * Detailed computation metadata for an intervention utilization balance.
  */
-export const utilizationComputationalDetailSchema = z.object({
+export const utilizationComputationalDetailSchema = z.looseObject({
 	coverageEndDate: z.string().optional(),
 	coverageStartDate: z.string().optional(),
 	eligibility: z.boolean().optional(),
 	householdLimitAvailableCount: z.number().int().optional(),
 	individualLimitAvailableCount: z.number().int().optional(),
 	intermediatePeriodUsage: intermediatePeriodUsageSchema.optional(),
-	limitAvailableAmount: z.number().optional(),
+	limitAvailableAmount: numericLike.optional(),
 	nextAvailableDate: z.string().optional(),
 });
 
 /**
  * Monetary utilization and remaining capacity for one fund type.
  */
-export const fundUtilizationLimitSchema = z.object({
-	availableAmount: z.number().optional(),
+export const fundUtilizationLimitSchema = z.looseObject({
+	availableAmount: numericLike.optional(),
 	fundType: z.string().optional(),
-	maxAmount: z.number().optional(),
-	utilisedAmount: z.number().optional(),
+	maxAmount: numericLike.optional(),
+	utilisedAmount: numericLike.optional(),
 });
 
 /**
  * One patient's utilization balance for a requested intervention.
  */
-export const patientUtilizationBalanceSchema = z.object({
+export const patientUtilizationBalanceSchema = z.looseObject({
 	code: z.string().optional(),
 	computationalDetail: utilizationComputationalDetailSchema.optional(),
 	crId: z.string().optional(),

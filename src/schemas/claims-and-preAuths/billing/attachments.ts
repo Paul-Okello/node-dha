@@ -53,7 +53,7 @@ export type ClaimDocumentType = (typeof claimDocumentTypes)[number];
  * The portal marks every property as not required. `last_retry` is a string
  * whose exact date-time format is not specified by the reference.
  */
-export const claimAttachmentSchema = z.object({
+export const claimAttachmentSchema = z.looseObject({
 	attachment: z.string().optional(),
 	attachment_type: z.string().optional(),
 	claim: z.string().optional(),

@@ -22,7 +22,7 @@ import {
 export function createPaginatedResponseSchema<TResultSchema extends ZodType>(
 	resultSchema: TResultSchema,
 ) {
-	return z.object({
+	return z.looseObject({
 		count: z.number().int().optional(),
 		currentPage: z.number().int().optional(),
 		endIndex: z.number().int().optional(),

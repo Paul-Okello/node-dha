@@ -464,7 +464,6 @@ import {
 	billingSchemas,
 	DhaApiError,
 	DhaNetworkError,
-	DhaResponseValidationError,
 } from "@crucibel/node-dha";
 
 try {
@@ -485,10 +484,6 @@ try {
 		console.error("Upstream error", error.parsedError ?? error.responseBody);
 	} else if (error instanceof DhaNetworkError) {
 		console.error("The API could not be reached", error.originalError);
-	} else if (error instanceof DhaResponseValidationError) {
-		console.error("A successful response did not match the schema");
-		console.error(error.validationError);
-		console.error(error.responseBody);
 	} else {
 		throw error;
 	}
@@ -529,9 +524,10 @@ reference is specific enough to do so.
 - **Documented error bodies are validated.** Each operation validates its error body
   against its own documented schema and exposes the typed result as
   `DhaApiError.parsedError`.
-- **Response enumerations are enforced.** `speciality` in tariff and rate responses
-  must be `GP` or `SPECIALIST`. A different value raises a
-  `DhaResponseValidationError`, which includes the raw body.
+- **Response mismatches never fail a successful call.** `speciality` in tariff and
+  rate responses is documented as `GP` or `SPECIALIST`. When DHA returns another
+  value, the SDK returns the body as DHA sent it and calls `onResponseIssue` with the
+  `DhaResponseValidationError`.
 - **Integer and string quantities are distinct.** `addClaimLine` takes `quantity` and
   `unitPrice` as numeric strings, as the portal does. `editClaimLine` takes
   `quantity` as an integer, because the portal does.

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const dhaErrorResponseSchema = z.object({
+export const dhaErrorResponseSchema = z.looseObject({
 	error: z.string(),
 	message: z.string(),
 });

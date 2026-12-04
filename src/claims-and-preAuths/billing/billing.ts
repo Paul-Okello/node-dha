@@ -113,8 +113,6 @@ export class Billing {
 	 *
 	 * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
 	 * @throws {DhaNetworkError} When the request cannot reach DHA.
-	 * @throws {DhaResponseValidationError} When a successful response does not match
-	 * the documented success schema.
 	 *
 	 * @example
 	 * ```ts
@@ -161,8 +159,6 @@ export class Billing {
 	 *
 	 * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
 	 * @throws {DhaNetworkError} When the request cannot reach DHA.
-	 * @throws {DhaResponseValidationError} When a successful response does not match
-	 * the documented success schema.
 	 *
 	 * @example
 	 * ```ts
@@ -205,8 +201,6 @@ export class Billing {
 	 *
 	 * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
 	 * @throws {DhaNetworkError} When the request cannot reach DHA.
-	 * @throws {DhaResponseValidationError} When a successful response does not match
-	 * the documented success schema.
 	 */
 	async evaluatePomsfRates(
 		params: EvaluatePomsfRatesParams,
@@ -238,8 +232,6 @@ export class Billing {
 	 *
 	 * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
 	 * @throws {DhaNetworkError} When the request cannot reach DHA.
-	 * @throws {DhaResponseValidationError} When a successful response does not match
-	 * the documented success schema.
 	 *
 	 * @example
 	 * ```ts
@@ -279,8 +271,6 @@ export class Billing {
 	 *
 	 * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
 	 * @throws {DhaNetworkError} When the request cannot reach DHA.
-	 * @throws {DhaResponseValidationError} When a successful response does not match
-	 * the documented success schema.
 	 */
 	async removeClaimAttachment(
 		params: RemoveClaimAttachmentParams,
@@ -314,8 +304,6 @@ export class Billing {
 	 *
 	 * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
 	 * @throws {DhaNetworkError} When the request cannot reach DHA.
-	 * @throws {DhaResponseValidationError} When a successful response does not match
-	 * the documented success schema.
 	 *
 	 * @example
 	 * ```ts
@@ -354,8 +342,6 @@ export class Billing {
 	 *
 	 * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
 	 * @throws {DhaNetworkError} When the request cannot reach DHA.
-	 * @throws {DhaResponseValidationError} When a successful response does not match
-	 * the documented success schema.
 	 */
 	async removeClaimDiagnosis(
 		params: RemoveClaimDiagnosisParams,
@@ -388,8 +374,6 @@ export class Billing {
 	 *
 	 * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
 	 * @throws {DhaNetworkError} When the request cannot reach DHA.
-	 * @throws {DhaResponseValidationError} When a successful response does not match
-	 * the documented success schema.
 	 */
 	async addClaimLine(params: AddClaimLineParams): Promise<ClaimLineItem> {
 		return addClaimLine(this.http, params);
@@ -419,8 +403,6 @@ export class Billing {
 	 *
 	 * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
 	 * @throws {DhaNetworkError} When the request cannot reach DHA.
-	 * @throws {DhaResponseValidationError} When a successful response does not match
-	 * the documented success schema.
 	 */
 	async editClaimLine(params: EditClaimLineParams): Promise<ClaimLineItem> {
 		return editClaimLine(this.http, params);
@@ -446,8 +428,6 @@ export class Billing {
 	 *
 	 * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
 	 * @throws {DhaNetworkError} When the request cannot reach DHA.
-	 * @throws {DhaResponseValidationError} When a successful response does not match
-	 * the documented success schema.
 	 */
 	async removeClaimLine(
 		params: RemoveClaimLineParams,
@@ -473,8 +453,6 @@ export class Billing {
 	 *
 	 * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
 	 * @throws {DhaNetworkError} When the request cannot reach DHA.
-	 * @throws {DhaResponseValidationError} When a successful response does not match
-	 * the documented success schema.
 	 */
 	async resubmitClaimLine(
 		params: ResubmitClaimLineParams,
@@ -508,8 +486,6 @@ export class Billing {
 	 *
 	 * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
 	 * @throws {DhaNetworkError} When the request cannot reach DHA.
-	 * @throws {DhaResponseValidationError} When a successful response does not match
-	 * the documented success schema.
 	 */
 	async previewProviderClaim(
 		params: PreviewProviderClaimParams,
@@ -543,8 +519,6 @@ export class Billing {
 	 *
 	 * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
 	 * @throws {DhaNetworkError} When the request cannot reach DHA.
-	 * @throws {DhaResponseValidationError} When a successful response does not match
-	 * the documented success schema.
 	 *
 	 * @example
 	 * ```ts

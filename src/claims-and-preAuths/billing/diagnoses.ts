@@ -91,8 +91,6 @@ export interface RemoveClaimDiagnosisParams
  *
  * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
  * @throws {DhaNetworkError} When the request cannot reach DHA.
- * @throws {DhaResponseValidationError} When a successful response does not match
- * the documented success schema.
  */
 export async function addClaimDiagnosis(
 	http: HttpClient,
@@ -131,8 +129,6 @@ export async function addClaimDiagnosis(
  *
  * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
  * @throws {DhaNetworkError} When the request cannot reach DHA.
- * @throws {DhaResponseValidationError} When a successful response does not match
- * the documented success schema.
  */
 export async function removeClaimDiagnosis(
 	http: HttpClient,

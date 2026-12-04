@@ -723,29 +723,61 @@ describe("sharedHealthRecord", () => {
 		}
 	});
 
-	it("rejects successful responses whose documented enumerations are invalid", async () => {
-		const { fetcher } = createMockFetch({
+	it("keeps fields DHA adds to SHR responses", async () => {
+		const issues: DhaResponseValidationError[] = [];
+		const body = {
 			consent_id: "VCR-1",
-			visit_type: "ER",
+			visit_type: "OP",
+			dha_new_field: "added by DHA",
+		};
+		const { fetcher } = createMockFetch(body);
+		const client = createDhaClient({
+			baseUrl: "https://example.test/uat-middleware",
+			clientId: "client-id",
+			clientSecret: "client-secret",
+			facility: { id: "FID-47-115477-9", type: "fr-code" },
+			fetch: fetcher,
+			onResponseIssue: (issue) => issues.push(issue),
 		});
-		const client = createClient(fetcher);
 
-		let caught: unknown;
+		const result = await client.shr.consent.requestConsent({
+			accessToken: "access-token",
+			crId: "CR08244412xxx-5",
+			facilityId: "FID-47-115477-9",
+			visitType: "OP",
+			practitionerId: "PUID-0000443-3",
+			requestedBy: "Dr. Job",
+		});
 
-		try {
-			await client.shr.consent.requestConsent({
-				accessToken: "access-token",
-				crId: "CR08244412xxx-5",
-				facilityId: "FID-47-115477-9",
-				visitType: "OP",
-				practitionerId: "PUID-0000443-3",
-				requestedBy: "Dr. Job",
-			});
-		} catch (error) {
-			caught = error;
-		}
+		expect(result as unknown).toEqual(body);
+		expect(issues).toHaveLength(0);
+	});
 
-		expect(caught).toBeInstanceOf(DhaResponseValidationError);
+	it("returns successful responses whose enumerations are invalid and reports them", async () => {
+		const issues: DhaResponseValidationError[] = [];
+		const invalidSuccessBody = { consent_id: "VCR-1", visit_type: "ER" };
+		const { fetcher } = createMockFetch(invalidSuccessBody);
+		const client = createDhaClient({
+			baseUrl: "https://example.test/uat-middleware",
+			clientId: "client-id",
+			clientSecret: "client-secret",
+			facility: { id: "FID-47-115477-9", type: "fr-code" },
+			fetch: fetcher,
+			onResponseIssue: (issue) => issues.push(issue),
+		});
+
+		const result = await client.shr.consent.requestConsent({
+			accessToken: "access-token",
+			crId: "CR08244412xxx-5",
+			facilityId: "FID-47-115477-9",
+			visitType: "OP",
+			practitionerId: "PUID-0000443-3",
+			requestedBy: "Dr. Job",
+		});
+
+		expect(result as unknown).toEqual(invalidSuccessBody);
+		expect(issues).toHaveLength(1);
+		expect(issues[0]).toBeInstanceOf(DhaResponseValidationError);
 	});
 
 	it("rejects incomplete consent routes, decisions, closures, and lookups at compile time", async () => {

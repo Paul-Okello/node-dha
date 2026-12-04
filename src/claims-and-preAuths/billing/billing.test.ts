@@ -609,25 +609,55 @@ describe("claimsAndPreAuths.billing", () => {
 		}
 	});
 
-	it("rejects successful billing responses whose documented fields have invalid types", async () => {
-		const { fetcher } = createMockFetch({ id: "ATT-1", retry_count: "three" });
-		const client = createClient(fetcher);
+	it("keeps fields DHA adds to billing responses", async () => {
+		const issues: DhaResponseValidationError[] = [];
+		const body = { id: "ATT-1", retry_count: 3, dha_new_field: "added by DHA" };
+		const { fetcher } = createMockFetch(body);
+		const client = createDhaClient({
+			baseUrl: "https://example.test/uat-middleware",
+			clientId: "client-id",
+			clientSecret: "client-secret",
+			facility: { id: "FID-47-115307-8", type: "fr-code" },
+			fetch: fetcher,
+			onResponseIssue: (issue) => issues.push(issue),
+		});
 
-		let caught: unknown;
+		const result = await client.claimsAndPreAuths.billing.addClaimAttachment({
+			accessToken: "access-token",
+			consentToken: "MJD3MYN5R7",
+			fileBlob: new Blob(["x"]),
+			documentType: "CLAIM_FORM",
+			interventionCode: "SHA-19-404",
+		});
 
-		try {
-			await client.claimsAndPreAuths.billing.addClaimAttachment({
-				accessToken: "access-token",
-				consentToken: "MJD3MYN5R7",
-				fileBlob: new Blob(["x"]),
-				documentType: "CLAIM_FORM",
-				interventionCode: "SHA-19-404",
-			});
-		} catch (error) {
-			caught = error;
-		}
+		expect(result as unknown).toEqual(body);
+		expect(issues).toHaveLength(0);
+	});
 
-		expect(caught).toBeInstanceOf(DhaResponseValidationError);
+	it("returns successful billing responses whose fields do not match the schema and reports them", async () => {
+		const issues: DhaResponseValidationError[] = [];
+		const invalidSuccessBody = { id: "ATT-1", retry_count: "three" };
+		const { fetcher } = createMockFetch(invalidSuccessBody);
+		const client = createDhaClient({
+			baseUrl: "https://example.test/uat-middleware",
+			clientId: "client-id",
+			clientSecret: "client-secret",
+			facility: { id: "FID-47-115307-8", type: "fr-code" },
+			fetch: fetcher,
+			onResponseIssue: (issue) => issues.push(issue),
+		});
+
+		const result = await client.claimsAndPreAuths.billing.addClaimAttachment({
+			accessToken: "access-token",
+			consentToken: "MJD3MYN5R7",
+			fileBlob: new Blob(["x"]),
+			documentType: "CLAIM_FORM",
+			interventionCode: "SHA-19-404",
+		});
+
+		expect(result as unknown).toEqual(invalidSuccessBody);
+		expect(issues).toHaveLength(1);
+		expect(issues[0]).toBeInstanceOf(DhaResponseValidationError);
 	});
 
 	it("exposes exact per-endpoint error contracts and descriptions", () => {

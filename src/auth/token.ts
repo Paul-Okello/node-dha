@@ -15,7 +15,6 @@ export interface TokenCredentials {
  *
  * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
  * @throws {DhaNetworkError} When the request cannot reach DHA.
- * @throws {DhaResponseValidationError} When the success response is invalid.
  */
 export async function getAccessToken(
 	http: HttpClient,

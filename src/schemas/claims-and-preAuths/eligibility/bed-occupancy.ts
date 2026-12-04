@@ -8,7 +8,7 @@ import { standardEligibilityErrorSchema } from "./shared";
  * required, so the schema validates their types when present without claiming
  * undocumented requiredness.
  */
-export const bedOccupancyRateSchema = z.object({
+export const bedOccupancyRateSchema = z.looseObject({
 	total_number_of_bed: z.number().int().optional(),
 	number_of_normal_bed: z.number().int().optional(),
 	number_of_icu_bed: z.number().int().optional(),
@@ -26,7 +26,7 @@ export const bedOccupancyRateSchema = z.object({
 /**
  * Success response returned by `GET /facilities/{facilityCode}/beds/occupancy`.
  */
-export const facilityBedOccupancySchema = z.object({
+export const facilityBedOccupancySchema = z.looseObject({
 	bed_occupancy_rate: bedOccupancyRateSchema.optional(),
 	bp_level: z.string().optional(),
 	name: z.string().optional(),

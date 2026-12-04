@@ -67,8 +67,6 @@ export class Consent {
 	 *
 	 * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
 	 * @throws {DhaNetworkError} When the request cannot reach DHA.
-	 * @throws {DhaResponseValidationError} When a successful response does not match
-	 * the documented success schema.
 	 *
 	 * @example
 	 * ```ts
@@ -114,8 +112,6 @@ export class Consent {
 	 *
 	 * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
 	 * @throws {DhaNetworkError} When the request cannot reach DHA.
-	 * @throws {DhaResponseValidationError} When a successful response does not match
-	 * the documented success schema.
 	 *
 	 * @example
 	 * ```ts
@@ -154,8 +150,6 @@ export class Consent {
 	 *
 	 * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
 	 * @throws {DhaNetworkError} When the request cannot reach DHA.
-	 * @throws {DhaResponseValidationError} When a successful response does not match
-	 * the documented success schema.
 	 */
 	async getConsentStatus(
 		params: GetConsentStatusParams,
@@ -182,8 +176,6 @@ export class Consent {
 	 *
 	 * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
 	 * @throws {DhaNetworkError} When the request cannot reach DHA.
-	 * @throws {DhaResponseValidationError} When a successful response does not match
-	 * the documented success schema.
 	 */
 	async resendConsentOtp(
 		params: ResendConsentOtpParams,
@@ -210,8 +202,6 @@ export class Consent {
 	 *
 	 * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
 	 * @throws {DhaNetworkError} When the request cannot reach DHA.
-	 * @throws {DhaResponseValidationError} When a successful response does not match
-	 * the documented success schema.
 	 */
 	async refreshVisitConsent(
 		params: RefreshVisitConsentParams,
@@ -246,8 +236,6 @@ export class Consent {
 	 *
 	 * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
 	 * @throws {DhaNetworkError} When the request cannot reach DHA.
-	 * @throws {DhaResponseValidationError} When a successful response does not match
-	 * the documented success schema.
 	 *
 	 * @example
 	 * ```ts
@@ -295,8 +283,6 @@ export class Consent {
 	 *
 	 * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
 	 * @throws {DhaNetworkError} When the request cannot reach DHA.
-	 * @throws {DhaResponseValidationError} When a successful response does not match
-	 * the documented success schema.
 	 */
 	async listOpenVisits(
 		params: ListOpenVisitsParams,

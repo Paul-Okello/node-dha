@@ -10,7 +10,7 @@ import { practitionerSpecialities } from "./shared";
  * optional. `bundles` and `interventions` are objects whose members the
  * reference does not expand.
  */
-export const pomsfTariffResolutionSchema = z.object({
+export const pomsfTariffResolutionSchema = z.looseObject({
 	bundles: opaqueJsonObjectSchema.optional(),
 	date_uploaded: z.string().optional(),
 	eligible_to_bill: z.boolean().optional(),
@@ -79,7 +79,7 @@ export type ResolvePomsfTariffsErrorResponse = z.infer<
  * `results` contains parsed tariff entries. The portal exposes the array but
  * not the members of each entry, so each entry is a JSON object.
  */
-export const pomsfRatesEvaluationSchema = z.object({
+export const pomsfRatesEvaluationSchema = z.looseObject({
 	fr_code: z.string().optional(),
 	has_negotiated_rates: z.boolean().optional(),
 	intervention_codes: z.array(z.string()).optional(),

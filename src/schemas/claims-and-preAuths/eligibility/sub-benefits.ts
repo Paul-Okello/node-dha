@@ -7,7 +7,7 @@ import {
 /**
  * Coverage and policy context attached to one sub-benefit.
  */
-export const patientSubBenefitCoverSchema = z.object({
+export const patientSubBenefitCoverSchema = z.looseObject({
 	category: z.string().optional(),
 	categoryCode: z.string().optional(),
 	effectivePolicyNumber: z.string().optional(),
@@ -24,7 +24,7 @@ export const patientSubBenefitCoverSchema = z.object({
 /**
  * One sub-benefit in the parent-benefit → sub-benefit → intervention hierarchy.
  */
-export const patientSubBenefitSchema = z.object({
+export const patientSubBenefitSchema = z.looseObject({
 	accessPoint: z.string().optional(),
 	active: z.boolean().optional(),
 	allowedInterventions: z.array(z.string()).optional(),

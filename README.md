@@ -34,6 +34,31 @@ on every request, including the token request. Claims and pre-authorization call
 use it by default. Pass `facility` on an individual call to use a different
 facility for that call.
 
+## Response handling
+
+Every successful (2xx) response is returned to you, whatever DHA sends. The SDK
+checks only the fields it knows about. Any field it does not know about is kept, so
+a new field from DHA reaches your code straight away. Pass `onResponseIssue` to log
+when a known field stops matching the SDK's schema:
+
+```ts
+const client = createDhaClient({
+	baseUrl: "https://ilm-dev.dha.go.ke/uat-middleware",
+	clientId: process.env.DHA_CLIENT_ID!,
+	clientSecret: process.env.DHA_CLIENT_SECRET!,
+	facility: { id: "FID-47-115307-8", type: "fr-code" },
+	onResponseIssue: (issue) => {
+		console.warn("DHA response did not match the SDK schema", issue.validationError.issues);
+	},
+});
+```
+
+When a known field has an unexpected type, the whole body is returned exactly as DHA
+sent it, so that response's TypeScript types may not hold at runtime, and
+`onResponseIssue` is called. Numeric strings in fields typed as numbers, such as
+tariffs, are converted to numbers when they parse. Non-2xx responses still throw
+`DhaApiError`, and network failures throw `DhaNetworkError`.
+
 ## Claims and pre-authorization APIs
 
 The eClaims and Preauth namespace is exposed as `client.claimsAndPreAuths`.

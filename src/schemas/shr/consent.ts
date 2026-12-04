@@ -47,7 +47,7 @@ export type RepresentativeRelationship =
  * `visit_id` are returned only on an emergency consent, which is approved
  * without a password. The portal marks every property as not required.
  */
-export const consentRequestResponseSchema = z.object({
+export const consentRequestResponseSchema = z.looseObject({
 	consent_id: z.string().optional(),
 	consent_status: z.string().optional(),
 	consent_token: z.string().optional(),
@@ -115,7 +115,7 @@ export type RequestConsentErrorResponse = z.infer<
  * returned only when the verification completes an OTP-gated visit closure. A
  * closure verification does not issue a token.
  */
-export const consentVerificationResponseSchema = z.object({
+export const consentVerificationResponseSchema = z.looseObject({
 	consent_id: z.string().optional(),
 	consent_status: z.string().optional(),
 	consent_token: z.string().optional(),
@@ -172,7 +172,7 @@ export type VerifyConsentErrorResponse = z.infer<
  *
  * `visit_id` is present once the consent has been approved.
  */
-export const consentStatusResponseSchema = z.object({
+export const consentStatusResponseSchema = z.looseObject({
 	consent_id: z.string().optional(),
 	consent_status: z.string().optional(),
 	message: z.string().optional(),
@@ -225,7 +225,7 @@ export type GetConsentStatusErrorResponse = z.infer<
  * `otp_record` identifies the newly issued OTP. Verify with this value, not the
  * one from the original consent request.
  */
-export const otpResendResponseSchema = z.object({
+export const otpResendResponseSchema = z.looseObject({
 	consent_id: z.string().optional(),
 	consent_status: z.string().optional(),
 	message: z.string().optional(),
@@ -276,7 +276,7 @@ export type ResendConsentOtpErrorResponse = z.infer<
 /**
  * Success body of the refresh visit consent operation.
  */
-export const visitConsentRefreshResponseSchema = z.object({
+export const visitConsentRefreshResponseSchema = z.looseObject({
 	consent_token: z.string().optional(),
 	message: z.string().optional(),
 	status: z.string().optional(),
@@ -330,7 +330,7 @@ export type RefreshVisitConsentErrorResponse = z.infer<
  * Closing an OTP-gated visit returns `otp_record`, which must be verified to
  * complete the closure. An immediate closure returns `end_date` instead.
  */
-export const visitClosureResponseSchema = z.object({
+export const visitClosureResponseSchema = z.looseObject({
 	consent_id: z.string().optional(),
 	end_date: z.string().optional(),
 	message: z.string().optional(),
@@ -398,7 +398,7 @@ export type OpenVisit = z.infer<typeof openVisitSchema>;
  * An empty `visits` array means the patient has no open visit at the facility.
  * The reference also documents a `404` for that case, so both are handled.
  */
-export const openVisitsResponseSchema = z.object({
+export const openVisitsResponseSchema = z.looseObject({
 	message: z.string().optional(),
 	status: z.string().optional(),
 	visits: z.array(openVisitSchema).optional(),

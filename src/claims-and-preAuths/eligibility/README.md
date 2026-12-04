@@ -17,7 +17,8 @@ The implementation deliberately follows the published API contract instead of
 inventing convenience behavior that the documentation does not guarantee. In
 particular:
 
-- success responses are validated with endpoint-specific Zod schemas;
+- success responses are validated with endpoint-specific Zod schemas. A mismatch is
+  reported through `onResponseIssue` and does not fail the call;
 - response fields preserve upstream API names and casing;
 - query parameters documented as strings remain strings;
 - documented error response bodies use their deterministic shapes: the
@@ -265,7 +266,7 @@ Examples of intentionally preserved names include:
 Where the reference does not expand an object's internal structure, the schema
 does not invent fields. The clearest example is
 `subBenefitWaitingPeriod` in the POMSF response, which is represented as a
-string-keyed record of JSON values.
+string-keyed record of JSON values, or an empty array, which DHA also sends.
 
 ---
 
@@ -349,7 +350,6 @@ This module therefore uses the following policy:
 import {
 	DhaApiError,
 	DhaNetworkError,
-	DhaResponseValidationError,
 	eligibilitySchemas,
 } from "@crucibel/node-dha";
 
@@ -378,10 +378,6 @@ try {
 		console.error("Raw upstream error body", error.responseBody);
 	} else if (error instanceof DhaNetworkError) {
 		console.error("The API could not be reached", error.originalError);
-	} else if (error instanceof DhaResponseValidationError) {
-		console.error("A successful response did not match the schema");
-		console.error(error.validationError);
-		console.error(error.responseBody);
 	} else {
 		throw error;
 	}

@@ -136,8 +136,6 @@ export interface QueryServiceRequestsParams extends ShrRequestOptions {
  *
  * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
  * @throws {DhaNetworkError} When the request cannot reach DHA.
- * @throws {DhaResponseValidationError} When a successful response does not match
- * the documented success schema.
  */
 export async function queryObservations(
 	http: HttpClient,
@@ -187,8 +185,6 @@ export async function queryObservations(
  *
  * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
  * @throws {DhaNetworkError} When the request cannot reach DHA.
- * @throws {DhaResponseValidationError} When a successful response does not match
- * the documented success schema.
  */
 export async function queryServiceRequests(
 	http: HttpClient,

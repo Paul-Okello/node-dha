@@ -7,7 +7,7 @@ import {
 /**
  * One parent benefit package returned in the patient's benefit coverage.
  */
-export const patientParentBenefitSchema = z.object({
+export const patientParentBenefitSchema = z.looseObject({
 	parentBenefit: z.string().optional(),
 	parentBenefitCode: z.string().optional(),
 });

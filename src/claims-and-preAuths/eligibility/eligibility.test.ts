@@ -289,25 +289,203 @@ describe("claimsAndPreAuths.eligibility", () => {
 		);
 	});
 
-	it("rejects successful responses whose documented fields have invalid types", async () => {
+	it("keeps fields DHA adds to eligibility responses at every level", async () => {
+		const issues: DhaResponseValidationError[] = [];
+		const body = {
+			count: 1,
+			dha_new_top_level_field: "added by DHA",
+			results: [
+				{
+					code: "SHA-12-SC-01",
+					fallBackLevel2Tariff: 1500,
+					dha_new_item_field: { nested: true },
+				},
+			],
+		};
+		const { fetcher } = createMockFetch(body);
+		const client = createDhaClient({
+			baseUrl: "https://example.test/uat-middleware",
+			clientId: "client-id",
+			clientSecret: "client-secret",
+			facility: { id: "FID-47-115307-8", type: "fr-code" },
+			fetch: fetcher,
+			onResponseIssue: (issue) => issues.push(issue),
+		});
+
+		const result =
+			await client.claimsAndPreAuths.eligibility.getPatientBenefitInterventions(
+				{
+					accessToken: "access-token",
+					patientId: "CR2594484249725-2",
+				},
+			);
+
+		expect(result as unknown).toEqual(body);
+		expect(issues).toHaveLength(0);
+	});
+
+	it("returns a non-JSON 200 body as text and reports it", async () => {
+		const issues: DhaResponseValidationError[] = [];
+		const fetcher = (async () =>
+			new Response("<html>maintenance</html>", {
+				status: 200,
+				headers: { "Content-Type": "text/html" },
+			})) as unknown as typeof fetch;
+		const client = createDhaClient({
+			baseUrl: "https://example.test/uat-middleware",
+			clientId: "client-id",
+			clientSecret: "client-secret",
+			facility: { id: "FID-47-115307-8", type: "fr-code" },
+			fetch: fetcher,
+			onResponseIssue: (issue) => issues.push(issue),
+		});
+
+		const result =
+			await client.claimsAndPreAuths.eligibility.getPatientBenefitsCoverage({
+				accessToken: "access-token",
+				patientId: "CR2594484249725-2",
+			});
+
+		expect(result as unknown).toBe("<html>maintenance</html>");
+		expect(issues).toHaveLength(1);
+	});
+
+	it("returns an empty 200 body as undefined and reports it", async () => {
+		const issues: DhaResponseValidationError[] = [];
+		const fetcher = (async () =>
+			new Response(null, { status: 200 })) as unknown as typeof fetch;
+		const client = createDhaClient({
+			baseUrl: "https://example.test/uat-middleware",
+			clientId: "client-id",
+			clientSecret: "client-secret",
+			facility: { id: "FID-47-115307-8", type: "fr-code" },
+			fetch: fetcher,
+			onResponseIssue: (issue) => issues.push(issue),
+		});
+
+		const result =
+			await client.claimsAndPreAuths.eligibility.getPatientBenefitsCoverage({
+				accessToken: "access-token",
+				patientId: "CR2594484249725-2",
+			});
+
+		expect(result as unknown).toBeUndefined();
+		expect(issues).toHaveLength(1);
+	});
+
+	it("accepts the null leave date and empty-array waiting period DHA sends for POMSF balances", async () => {
+		const issues: DhaResponseValidationError[] = [];
+		const { fetcher } = createMockFetch({
+			memberPolicies: [
+				{
+					leaveDate: null,
+					benefit: [{ subBenefit: [{ subBenefitWaitingPeriod: [] }] }],
+				},
+			],
+		});
+		const client = createDhaClient({
+			baseUrl: "https://example.test/uat-middleware",
+			clientId: "client-id",
+			clientSecret: "client-secret",
+			facility: { id: "FID-47-115307-8", type: "fr-code" },
+			fetch: fetcher,
+			onResponseIssue: (issue) => issues.push(issue),
+		});
+
+		const result =
+			await client.claimsAndPreAuths.eligibility.getPatientPomsfBalances({
+				accessToken: "access-token",
+				patientId: "CR2594484249725-2",
+			});
+
+		expect(result.memberPolicies?.[0]?.leaveDate).toBeNull();
+		expect(
+			result.memberPolicies?.[0]?.benefit?.[0]?.subBenefit?.[0]
+				?.subBenefitWaitingPeriod,
+		).toEqual([]);
+		expect(issues).toHaveLength(0);
+	});
+
+	it("returns numeric-string tariffs as numbers without reporting an issue", async () => {
+		const issues: DhaResponseValidationError[] = [];
+		const { fetcher } = createMockFetch({
+			count: 1,
+			results: [{ code: "SHA-12-SC-01", fallBackLevel2Tariff: "1500.50" }],
+		});
+		const client = createDhaClient({
+			baseUrl: "https://example.test/uat-middleware",
+			clientId: "client-id",
+			clientSecret: "client-secret",
+			facility: { id: "FID-47-115307-8", type: "fr-code" },
+			fetch: fetcher,
+			onResponseIssue: (issue) => issues.push(issue),
+		});
+
+		const result =
+			await client.claimsAndPreAuths.eligibility.getPatientBenefitInterventions(
+				{
+					accessToken: "access-token",
+					patientId: "CR2594484249725-2",
+				},
+			);
+
+		expect(result.results?.[0]?.fallBackLevel2Tariff).toBe(1500.5);
+		expect(issues).toHaveLength(0);
+	});
+
+	it("accepts a null subBenefitWaitingPeriod without reporting an issue", async () => {
+		const issues: DhaResponseValidationError[] = [];
+		const { fetcher } = createMockFetch({
+			memberPolicies: [
+				{ benefit: [{ subBenefit: [{ subBenefitWaitingPeriod: null }] }] },
+			],
+		});
+		const client = createDhaClient({
+			baseUrl: "https://example.test/uat-middleware",
+			clientId: "client-id",
+			clientSecret: "client-secret",
+			facility: { id: "FID-47-115307-8", type: "fr-code" },
+			fetch: fetcher,
+			onResponseIssue: (issue) => issues.push(issue),
+		});
+
+		const result =
+			await client.claimsAndPreAuths.eligibility.getPatientPomsfBalances({
+				accessToken: "access-token",
+				patientId: "CR2594484249725-2",
+			});
+
+		expect(
+			result.memberPolicies?.[0]?.benefit?.[0]?.subBenefit?.[0]
+				?.subBenefitWaitingPeriod,
+		).toBeNull();
+		expect(issues).toHaveLength(0);
+	});
+
+	it("returns successful responses whose fields do not match the schema and reports them", async () => {
+		const issues: DhaResponseValidationError[] = [];
 		const invalidSuccessBody = {
 			count: "not-a-number",
 			results: [],
 		};
 		const { fetcher } = createMockFetch(invalidSuccessBody);
-		const client = createClient(fetcher);
+		const client = createDhaClient({
+			baseUrl: "https://example.test/uat-middleware",
+			clientId: "client-id",
+			clientSecret: "client-secret",
+			facility: { id: "FID-47-115307-8", type: "fr-code" },
+			fetch: fetcher,
+			onResponseIssue: (issue) => issues.push(issue),
+		});
 
-		let caught: unknown;
-
-		try {
+		const result =
 			await client.claimsAndPreAuths.eligibility.getPatientBenefitsCoverage({
 				accessToken: "access-token",
 				patientId: "CR2594484249725-2",
 			});
-		} catch (error) {
-			caught = error;
-		}
 
-		expect(caught).toBeInstanceOf(DhaResponseValidationError);
+		expect(result as unknown).toEqual(invalidSuccessBody);
+		expect(issues).toHaveLength(1);
+		expect(issues[0]).toBeInstanceOf(DhaResponseValidationError);
 	});
 });

@@ -37,7 +37,7 @@ export type ServiceRequestStatus = (typeof serviceRequestStatuses)[number];
  * and queued, not that every resource was stored. `mediator_id` echoes the
  * bundle `id`, so keep it for follow-up.
  */
-export const bundleAcceptanceResponseSchema = z.object({
+export const bundleAcceptanceResponseSchema = z.looseObject({
 	mediator_id: z.string().optional(),
 	message: z.string().optional(),
 	status: z.string().optional(),
@@ -209,7 +209,7 @@ export type QueryServiceRequestsErrorResponse = z.infer<
  * `data` and `pagination` are objects whose members the reference does not
  * expand. No example is published, so they are typed as JSON objects.
  */
-export const resourceLabelsResponseSchema = z.object({
+export const resourceLabelsResponseSchema = z.looseObject({
 	data: opaqueJsonObjectSchema.optional(),
 	message: z.string().optional(),
 	pagination: opaqueJsonObjectSchema.optional(),
@@ -297,7 +297,7 @@ export const securityLabelPaginationSchema = z
 /**
  * Success body of the security label catalogue operation.
  */
-export const securityLabelCatalogueResponseSchema = z.object({
+export const securityLabelCatalogueResponseSchema = z.looseObject({
 	data: z.array(securityLabelSchema).optional(),
 	message: z.string().optional(),
 	pagination: securityLabelPaginationSchema.optional(),

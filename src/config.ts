@@ -1,4 +1,5 @@
 import { createFacilityHeaders } from "./claims-and-preAuths/shared/request-utils";
+import type { DhaResponseValidationError } from "./core/errors";
 import type { FacilityContext } from "./claims-and-preAuths/shared/types";
 
 export interface DhaConfig {
@@ -37,6 +38,8 @@ export interface DhaConfig {
 	 * pre-authorization call overrides it for that call.
 	 */
 	facility: FacilityContext;
+
+	onResponseIssue?: (issue: DhaResponseValidationError) => void;
 
 	/**
 	 * Optional fetch implementation for testing.

@@ -1,3 +1,4 @@
+import { numericLike } from "../shared/numeric";
 import { z } from "zod";
 import { standardClaimsErrorSchema } from "../shared/errors";
 import { claimOperationResultSchema } from "./shared";
@@ -10,12 +11,12 @@ import { claimOperationResultSchema } from "./shared";
  * `quantity` and `unit_price` are numbers in responses even though the add
  * operation accepts them as numeric strings.
  */
-export const claimLineItemSchema = z.object({
+export const claimLineItemSchema = z.looseObject({
 	attributes: z.string().optional(),
 	bill_from: z.string().optional(),
 	bill_to: z.string().optional(),
 	charge_date: z.string().optional(),
-	discount: z.number().optional(),
+	discount: numericLike.optional(),
 	discount_reason: z.string().optional(),
 	doctor_code: z.string().optional(),
 	doctor_name: z.string().optional(),
@@ -27,25 +28,25 @@ export const claimLineItemSchema = z.object({
 	is_return: z.boolean().optional(),
 	item_code: z.string().optional(),
 	item_name: z.string().optional(),
-	line_copay: z.number().optional(),
-	line_net_amount: z.number().optional(),
+	line_copay: numericLike.optional(),
+	line_net_amount: numericLike.optional(),
 	line_number: z.string().optional(),
-	line_total_amount: z.number().optional(),
+	line_total_amount: numericLike.optional(),
 	linked_invoice_line: z.string().optional(),
 	map_request: z.string().optional(),
 	map_request_description: z.string().optional(),
 	mapped_slade_code: z.string().optional(),
-	nhif_rebate_amount: z.number().optional(),
-	patient_discount_amount: z.number().optional(),
-	patient_net_price: z.number().optional(),
+	nhif_rebate_amount: numericLike.optional(),
+	patient_discount_amount: numericLike.optional(),
+	patient_net_price: numericLike.optional(),
 	pmf_line_status: z.string().optional(),
-	quantity: z.number().optional(),
+	quantity: numericLike.optional(),
 	scheme_code: z.string().optional(),
 	scheme_name: z.string().optional(),
-	sponsor_net_price: z.number().optional(),
+	sponsor_net_price: numericLike.optional(),
 	uhc_exceeded: z.boolean().optional(),
 	unit: z.string().optional(),
-	unit_price: z.number().optional(),
+	unit_price: numericLike.optional(),
 });
 
 /**
@@ -175,7 +176,7 @@ export type RemoveClaimLineErrorResponse = z.infer<
  * The portal does not specify the date-time format of `resubmitted_at` or the
  * allowed values of `status`, so both are plain strings.
  */
-export const claimLineResubmissionSchema = z.object({
+export const claimLineResubmissionSchema = z.looseObject({
 	line_id: z.string().optional(),
 	message: z.string().optional(),
 	resubmitted_at: z.string().optional(),

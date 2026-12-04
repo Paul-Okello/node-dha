@@ -148,8 +148,6 @@ export interface EvaluatePomsfRatesParams
  *
  * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
  * @throws {DhaNetworkError} When the request cannot reach DHA.
- * @throws {DhaResponseValidationError} When a successful response does not match
- * the documented success schema.
  */
 export async function resolvePomsfTariffs(
 	http: HttpClient,
@@ -197,8 +195,6 @@ export async function resolvePomsfTariffs(
  *
  * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
  * @throws {DhaNetworkError} When the request cannot reach DHA.
- * @throws {DhaResponseValidationError} When a successful response does not match
- * the documented success schema.
  */
 export async function evaluatePomsfRates(
 	http: HttpClient,

@@ -19,7 +19,9 @@ export class HttpClient {
 	/**
 	 * Sends an HTTP request and validates its response.
 	 *
-	 * Successful responses are validated against responseSchema.
+	 * Successful responses are validated against responseSchema. A mismatch never
+	 * fails the call: the body is returned unchanged and reported to
+	 * `onResponseIssue` when that option is set.
 	 * Unsuccessful responses are optionally validated against errorSchema.
 	 *
 	 * The original error body is always preserved.
@@ -81,7 +83,11 @@ export class HttpClient {
 		const parsedResponse = responseSchema.safeParse(responseData);
 
 		if (!parsedResponse.success) {
-			throw new DhaResponseValidationError(parsedResponse.error, responseData);
+			this.config.onResponseIssue?.(
+				new DhaResponseValidationError(parsedResponse.error, responseData),
+			);
+
+			return responseData as TResponse;
 		}
 
 		return parsedResponse.data;

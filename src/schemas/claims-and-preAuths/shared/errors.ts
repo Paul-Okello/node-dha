@@ -13,7 +13,7 @@ import { z } from "zod";
  * future endpoint-level divergence can be narrowed without changing every
  * endpoint contract.
  */
-export const standardClaimsErrorSchema = z.object({
+export const standardClaimsErrorSchema = z.looseObject({
 	error: z.string(),
 	message: z.string(),
 });
@@ -34,7 +34,7 @@ export type StandardClaimsErrorResponse = z.infer<
  * `code`, string-array `details`, and string `source` while retaining `error`
  * and `message`.
  */
-export const detailedClaimsErrorSchema = z.object({
+export const detailedClaimsErrorSchema = z.looseObject({
 	code: z.number().int().optional(),
 	details: z.array(z.string()).optional(),
 	error: z.string().optional(),

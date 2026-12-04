@@ -157,8 +157,6 @@ export type RequestConsentParams = ConsentRequestBase &
  *
  * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
  * @throws {DhaNetworkError} When the request cannot reach DHA.
- * @throws {DhaResponseValidationError} When a successful response does not match
- * the documented success schema.
  */
 export async function requestConsent(
 	http: HttpClient,

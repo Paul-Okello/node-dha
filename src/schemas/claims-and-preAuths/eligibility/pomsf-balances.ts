@@ -1,10 +1,11 @@
+import { numericLike } from "../shared/numeric";
 import { z } from "zod";
 import { detailedEligibilityErrorSchema } from "./shared";
 
 /**
  * A family member attached to the POMSF member's household or policy.
  */
-export const pomsfFamilyMemberSchema = z.object({
+export const pomsfFamilyMemberSchema = z.looseObject({
 	dateOfBirth: z.string().optional(),
 	email: z.string().optional(),
 	firstName: z.string().optional(),
@@ -27,8 +28,8 @@ export const pomsfFamilyMemberSchema = z.object({
 /**
  * Benefit balance attributed to one member.
  */
-export const pomsfBenefitBalanceEntrySchema = z.object({
-	balance: z.number().optional(),
+export const pomsfBenefitBalanceEntrySchema = z.looseObject({
+	balance: numericLike.optional(),
 	member: z.string().optional(),
 });
 
@@ -51,24 +52,27 @@ export const pomsfSubBenefitWaitingPeriodSchema = z.record(
  * The schema intentionally preserves that observed possibility rather than
  * narrowing it away before the live contract is confirmed.
  */
-export const pomsfSubBenefitSchema = z.object({
+export const pomsfSubBenefitSchema = z.looseObject({
 	balance: z.array(pomsfBenefitBalanceEntrySchema.nullable()).optional(),
 	description: z.string().optional(),
-	limit: z.number().optional(),
+	limit: numericLike.optional(),
 	name: z.string().optional(),
 	subBenefitCode: z.string().optional(),
 	subBenefitGender: z.array(z.string()).optional(),
 	subBenefitId: z.number().int().optional(),
 	subBenefitRelation: z.array(z.string()).optional(),
 	subBenefitShared: z.string().optional(),
-	subBenefitWaitingPeriod: pomsfSubBenefitWaitingPeriodSchema.optional(),
+	subBenefitWaitingPeriod: z
+		.union([pomsfSubBenefitWaitingPeriodSchema, z.tuple([])])
+		.nullable()
+		.optional(),
 	type: z.string().optional(),
 });
 
 /**
  * One POMSF parent benefit with balance and sub-benefit detail.
  */
-export const pomsfBenefitSchema = z.object({
+export const pomsfBenefitSchema = z.looseObject({
 	balance: z.array(pomsfBenefitBalanceEntrySchema).optional(),
 	benefitCode: z.string().optional(),
 	benefitGender: z.array(z.string()).optional(),
@@ -76,7 +80,7 @@ export const pomsfBenefitSchema = z.object({
 	benefitRelation: z.array(z.string()).optional(),
 	benefitShared: z.string().optional(),
 	description: z.string().optional(),
-	limit: z.number().optional(),
+	limit: numericLike.optional(),
 	name: z.string().optional(),
 	subBenefit: z.array(pomsfSubBenefitSchema).optional(),
 	type: z.string().optional(),
@@ -88,7 +92,7 @@ export const pomsfBenefitSchema = z.object({
  * The uppercase `PolicyYear` and mixed-case boolean names are intentional and
  * preserve the exact published response field names.
  */
-export const pomsfPolicySchema = z.object({
+export const pomsfPolicySchema = z.looseObject({
 	PolicyYear: z.string().optional(),
 	activeDate: z.string().optional(),
 	companyName: z.string().optional(),
@@ -112,18 +116,18 @@ export const pomsfPolicySchema = z.object({
 	schemeName: z.string().optional(),
 	status: z.string().optional(),
 	terminationDate: z.string().optional(),
-	totalBenefit: z.number().optional(),
+	totalBenefit: numericLike.optional(),
 	type: z.string().optional(),
 });
 
 /**
  * One policy held by the principal POMSF member, including benefit balances.
  */
-export const pomsfMemberPolicySchema = z.object({
+export const pomsfMemberPolicySchema = z.looseObject({
 	benefit: z.array(pomsfBenefitSchema).optional(),
 	dependentCount: z.array(z.string()).optional(),
 	joinDate: z.string().optional(),
-	leaveDate: z.string().optional(),
+	leaveDate: z.string().nullable().optional(),
 	memberOriginalJoinDate: z.string().optional(),
 	parentMemberNumber: z.string().optional(),
 	policy: pomsfPolicySchema.optional(),
@@ -135,7 +139,7 @@ export const pomsfMemberPolicySchema = z.object({
 /**
  * Success response returned by `GET /patients/pomsf-balances`.
  */
-export const pomsfBalancesSchema = z.object({
+export const pomsfBalancesSchema = z.looseObject({
 	dateOfBirth: z.string().optional(),
 	email: z.string().optional(),
 	familyMembers: z.array(pomsfFamilyMemberSchema).optional(),

@@ -1,3 +1,4 @@
+import { numericLike } from "../shared/numeric";
 import { z } from "zod";
 import { standardClaimsErrorSchema } from "../shared/errors";
 import { opaqueJsonObjectSchema } from "../shared/json";
@@ -11,7 +12,7 @@ import { opaqueJsonObjectSchema } from "../shared/json";
  * claim lines whose `line_guid` values are required by the line-removal
  * operation.
  */
-export const claimPreviewSchema = z.object({
+export const claimPreviewSchema = z.looseObject({
 	authorization_code: z.string().optional(),
 	claim_attachments: z.array(opaqueJsonObjectSchema).optional(),
 	claim_attachments_count: z.number().int().optional(),
@@ -34,11 +35,11 @@ export const claimPreviewSchema = z.object({
 	scheme_code: z.string().optional(),
 	scheme_name: z.string().optional(),
 	service_type: z.string().optional(),
-	total_claim_amount: z.number().optional(),
-	total_claim_copay: z.number().optional(),
-	total_claim_discount: z.number().optional(),
-	total_claim_net_amount: z.number().optional(),
-	total_claim_splits: z.number().optional(),
+	total_claim_amount: numericLike.optional(),
+	total_claim_copay: numericLike.optional(),
+	total_claim_discount: numericLike.optional(),
+	total_claim_net_amount: numericLike.optional(),
+	total_claim_splits: numericLike.optional(),
 	visit_end: z.string().optional(),
 	visit_start: z.string().optional(),
 	workflow_state: z.string().optional(),
@@ -92,7 +93,7 @@ export type PreviewProviderClaimErrorResponse = z.infer<
  * `results` contains payer claim records. The portal does not expand the members
  * of each record, so each record is a JSON object.
  */
-export const payerClaimPreviewSchema = z.object({
+export const payerClaimPreviewSchema = z.looseObject({
 	pageSize: z.number().int().optional(),
 	results: z.array(opaqueJsonObjectSchema).optional(),
 });

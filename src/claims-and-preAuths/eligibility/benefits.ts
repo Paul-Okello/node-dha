@@ -55,8 +55,6 @@ export interface GetPatientBenefitsCoverageParams
  *
  * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
  * @throws {DhaNetworkError} When the request cannot reach DHA.
- * @throws {DhaResponseValidationError} When a successful response does not match
- * the documented success schema.
  *
  * @example
  * ```ts

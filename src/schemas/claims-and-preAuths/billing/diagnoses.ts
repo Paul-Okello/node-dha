@@ -8,7 +8,7 @@ import { claimOperationResultSchema } from "./shared";
  * The portal marks every property as not required. `claim_diagnosis_id` is the
  * only integer property and the flags are booleans; the rest are strings.
  */
-export const claimDiagnosisSchema = z.object({
+export const claimDiagnosisSchema = z.looseObject({
 	claim: z.string().optional(),
 	claim_diagnosis_id: z.number().int().optional(),
 	diagnosis: z.string().optional(),

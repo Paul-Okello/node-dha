@@ -4,7 +4,7 @@ import { detailedEligibilityErrorSchema } from "./shared";
 /**
  * Coverage period and explanatory status information for one scheme.
  */
-export const shaSchemeCoverageSchema = z.object({
+export const shaSchemeCoverageSchema = z.looseObject({
 	endDate: z.string().optional(),
 	message: z.string().optional(),
 	possibleSolution: z.string().optional(),
@@ -16,7 +16,7 @@ export const shaSchemeCoverageSchema = z.object({
 /**
  * Policy period and policy number associated with one scheme.
  */
-export const shaSchemePolicySchema = z.object({
+export const shaSchemePolicySchema = z.looseObject({
 	endDate: z.string().optional(),
 	number: z.string().optional(),
 	startDate: z.string().optional(),
@@ -25,7 +25,7 @@ export const shaSchemePolicySchema = z.object({
 /**
  * Employer details for the principal contributor.
  */
-export const shaPrincipalContributorEmployerDetailsSchema = z.object({
+export const shaPrincipalContributorEmployerDetailsSchema = z.looseObject({
 	jobGroup: z.string().optional(),
 	name: z.string().optional(),
 });
@@ -33,7 +33,7 @@ export const shaPrincipalContributorEmployerDetailsSchema = z.object({
 /**
  * Principal contributor associated with one scheme.
  */
-export const shaPrincipalContributorSchema = z.object({
+export const shaPrincipalContributorSchema = z.looseObject({
 	crNumber: z.string().optional(),
 	employerDetails: shaPrincipalContributorEmployerDetailsSchema.optional(),
 	employmentType: z.string().optional(),
@@ -46,7 +46,7 @@ export const shaPrincipalContributorSchema = z.object({
 /**
  * One scheme for which the patient qualifies.
  */
-export const shaEligibilitySchemeSchema = z.object({
+export const shaEligibilitySchemeSchema = z.looseObject({
 	coverage: shaSchemeCoverageSchema.optional(),
 	memberType: z.string().optional(),
 	policy: shaSchemePolicySchema.optional(),
@@ -62,7 +62,7 @@ export const shaEligibilitySchemeSchema = z.object({
  * in the API reference. The other documented fields are therefore optional in
  * both the runtime schema and the inferred TypeScript type.
  */
-export const patientShaEligibilitySchema = z.object({
+export const patientShaEligibilitySchema = z.looseObject({
 	requestIdNumber: z.string(),
 	requestIdType: z.number().int(),
 	age: z.number().int().optional(),

@@ -7,7 +7,7 @@ import { standardClaimsErrorSchema } from "../shared/errors";
  * The response echoes the selection that was applied. The portal marks every
  * property as not required, so every property is optional here.
  */
-export const effectiveCoverageSchema = z.object({
+export const effectiveCoverageSchema = z.looseObject({
 	consent_token: z.string().optional(),
 	policy_number: z.string().optional(),
 	principal_cr_id: z.string().optional(),

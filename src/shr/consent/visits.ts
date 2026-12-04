@@ -112,8 +112,6 @@ export interface ListOpenVisitsParams extends ShrRequestOptions {
  *
  * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
  * @throws {DhaNetworkError} When the request cannot reach DHA.
- * @throws {DhaResponseValidationError} When a successful response does not match
- * the documented success schema.
  */
 export async function refreshVisitConsent(
 	http: HttpClient,
@@ -148,8 +146,6 @@ export async function refreshVisitConsent(
  *
  * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
  * @throws {DhaNetworkError} When the request cannot reach DHA.
- * @throws {DhaResponseValidationError} When a successful response does not match
- * the documented success schema.
  */
 export async function closeVisit(
 	http: HttpClient,
@@ -196,8 +192,6 @@ export async function closeVisit(
  *
  * @throws {DhaApiError} When DHA returns an unsuccessful HTTP response.
  * @throws {DhaNetworkError} When the request cannot reach DHA.
- * @throws {DhaResponseValidationError} When a successful response does not match
- * the documented success schema.
  */
 export async function listOpenVisits(
 	http: HttpClient,

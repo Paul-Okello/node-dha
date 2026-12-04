@@ -80,7 +80,7 @@ export type PractitionerSpeciality = (typeof practitionerSpecialities)[number];
  * example, and does not expand its members. `message` is a human-readable
  * description of the result.
  */
-export const claimOperationResultSchema = z.object({
+export const claimOperationResultSchema = z.looseObject({
 	data: opaqueJsonObjectSchema.optional(),
 	message: z.string().optional(),
 });
