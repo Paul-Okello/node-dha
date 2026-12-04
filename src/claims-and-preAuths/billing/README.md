@@ -33,7 +33,7 @@ decisions. This document covers what is specific to billing.
 ## Quick start
 
 ```ts
-import { createDhaClient } from "node-dha";
+import { createDhaClient } from "@crucibel/node-dha";
 
 const client = createDhaClient({
 	baseUrl: "https://ilm-dev.dha.go.ke/uat-middleware",
@@ -465,7 +465,7 @@ import {
 	DhaApiError,
 	DhaNetworkError,
 	DhaResponseValidationError,
-} from "node-dha";
+} from "@crucibel/node-dha";
 
 try {
 	await client.claimsAndPreAuths.billing.resolvePomsfTariffs({
@@ -626,7 +626,10 @@ Import the client types and operations from the package root:
   status tuple, description map, and inferred response or error type.
 
 ```ts
-import { billingSchemas, type PractitionerAttribution } from "node-dha";
+import {
+	billingSchemas,
+	type PractitionerAttribution,
+} from "@crucibel/node-dha";
 
 const practitioner: PractitionerAttribution = {
 	identificationNumber: "A-12345",

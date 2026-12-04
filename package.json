@@ -1,5 +1,5 @@
 {
-	"name": "node-dha",
+	"name": "@crucibel/node-dha",
 	"version": "0.1.0",
 	"description": "Type-safe Bun/TypeScript SDK for Afya Connect / DHA APIs",
 	"author": "Paul Ochieng",
@@ -37,6 +37,9 @@
 		"README.md"
 	],
 	"sideEffects": false,
+	"publishConfig": {
+		"access": "public"
+	},
 	"engines": {
 		"node": ">=20"
 	},

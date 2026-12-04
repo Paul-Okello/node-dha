@@ -39,7 +39,7 @@ its own error contract.
 ## Quick start
 
 ```ts
-import { createDhaClient } from "node-dha";
+import { createDhaClient } from "@crucibel/node-dha";
 
 const client = createDhaClient({
 	baseUrl: "https://ilm-dev.dha.go.ke/uat-middleware",
@@ -449,7 +449,7 @@ import {
 	DhaNetworkError,
 	DhaResponseValidationError,
 	shrSchemas,
-} from "node-dha";
+} from "@crucibel/node-dha";
 
 try {
 	await client.shr.consent.listOpenVisits({
@@ -566,7 +566,7 @@ Import the client types and operations from the package root:
   description map, and inferred response or error type.
 
 ```ts
-import { shrSchemas, type FhirCollectionBundle } from "node-dha";
+import { shrSchemas, type FhirCollectionBundle } from "@crucibel/node-dha";
 
 const documentedTypes = shrSchemas.shrResourceTypes;
 ```

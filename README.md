@@ -5,7 +5,7 @@ A type-safe Bun/TypeScript SDK for Afya Connect / DHA APIs.
 ## Install
 
 ```bash
-npm install node-dha
+npm install @crucibel/node-dha
 ```
 
 ## Work on the SDK
@@ -17,7 +17,7 @@ bun install
 ## Create a client
 
 ```ts
-import { createDhaClient } from "node-dha";
+import { createDhaClient } from "@crucibel/node-dha";
 
 const client = createDhaClient({
 	baseUrl: "https://ilm-dev.dha.go.ke/uat-middleware",

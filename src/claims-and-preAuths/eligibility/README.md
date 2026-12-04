@@ -57,7 +57,7 @@ Create a `DhaClient`, authenticate, and access this module through
 `client.claimsAndPreAuths.eligibility`:
 
 ```ts
-import { createDhaClient } from "node-dha";
+import { createDhaClient } from "@crucibel/node-dha";
 
 const client = createDhaClient({
 	baseUrl: "https://ilm-dev.dha.go.ke/uat-middleware",
@@ -351,7 +351,7 @@ import {
 	DhaNetworkError,
 	DhaResponseValidationError,
 	eligibilitySchemas,
-} from "node-dha";
+} from "@crucibel/node-dha";
 
 try {
 	await client.claimsAndPreAuths.eligibility.getPatientBenefitsCoverage({
@@ -976,7 +976,7 @@ The following example shows one reasonable high-level sequence. Real claims
 workflows may require additional steps outside this Eligibility module.
 
 ```ts
-import { createDhaClient, DhaApiError } from "node-dha";
+import { createDhaClient, DhaApiError } from "@crucibel/node-dha";
 
 const client = createDhaClient({
 	baseUrl: "https://ilm-dev.dha.go.ke/uat-middleware",
@@ -1159,7 +1159,7 @@ functions around parts of a response, including:
 The package root exposes the schema objects under `eligibilitySchemas`:
 
 ```ts
-import { eligibilitySchemas } from "node-dha";
+import { eligibilitySchemas } from "@crucibel/node-dha";
 
 const parsed = eligibilitySchemas.patientBenefitsCoverageSchema.parse(payload);
 ```
