@@ -15,12 +15,9 @@ export interface FacilityContext {
 	id: string;
 
 	/**
-	 * Type of identifier supplied in {@link FacilityContext.id}.
-	 *
-	 * Only `fr-code` is currently documented as supported. When omitted, the
 	 * SDK sends `fr-code`.
 	 */
-	type?: "fr-code";
+	type: string;
 }
 
 /**
