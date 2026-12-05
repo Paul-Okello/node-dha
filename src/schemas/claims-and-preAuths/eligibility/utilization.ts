@@ -1,4 +1,4 @@
-import { numericLike } from "../shared/numeric";
+import { numericLike } from "../../shared/numeric";
 import { z } from "zod";
 import { detailedEligibilityErrorSchema } from "./shared";
 

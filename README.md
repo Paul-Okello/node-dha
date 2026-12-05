@@ -112,6 +112,21 @@ const consent = await client.shr.consent.requestConsent({
 Detailed documentation lives in
 [Shared Health Record README](src/shr/README.md).
 
+## Registries
+
+`client.registries` looks up patients, health workers, and facilities in the HIE
+registries. Lookups return an outcome for expected results, so you can show a
+not-found state or offer the emergency path when a registry is unavailable. See
+[Registries README](src/registries/README.md).
+
+```ts
+const outcome = await client.registries.clientRegistry.findPatient({
+	accessToken: token.access_token,
+	identificationNumber: "1000001722",
+	identificationType: "National ID",
+});
+```
+
 ## Verification
 
 ```bash

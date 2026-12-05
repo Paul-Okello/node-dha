@@ -77,6 +77,21 @@ export type * from "./shr";
 export * as shrSchemas from "./schemas/shr";
 
 export {
+	ClientRegistry,
+	FacilityRegistry,
+	HealthWorkerRegistry,
+	Registries,
+	clientRegistryIdentificationTypes,
+	facilityIdentifierTypes,
+	practitionerIdentificationTypes,
+	practitionerRegulators,
+} from "./registries";
+
+export type * from "./registries";
+
+export * as registriesSchemas from "./schemas/registries";
+
+export {
 	accessTokenSchema,
 	tokenErrorSchema,
 } from "./schemas/auth/token";
