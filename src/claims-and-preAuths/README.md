@@ -3,14 +3,19 @@
 This folder contains SDK modules for the **eClaims and Preauth APIs** section of
 the Afya Connect / DHA integration surface.
 
-The namespace currently contains two implemented API groups:
+The namespace currently contains **seven implemented API groups**:
 
-- [`eligibility/`](./eligibility/README.md) — patient SHA eligibility, benefit
+- [`eligibility/`](./eligibility/README.md) (`client.claimsAndPreAuths.eligibility`) — patient SHA eligibility, benefit
   coverage, sub-benefits, interventions, utilization balances, POMSF balances,
   and facility bed occupancy.
-- [`billing/`](./billing/README.md) — POMSF coverage selection, POMSF tariffs and
+- [`billing/`](./billing/README.md) (`client.claimsAndPreAuths.billing`) — POMSF coverage selection, POMSF tariffs and
   rates, claim attachments, claim diagnoses, claim line items, and provider and
   payer claim previews.
+- [`eclaims/`](./eclaims/README.md) (`client.claimsAndPreAuths.eclaims`) — start visit consent (create virtual claim) and claim dispatch (close, inpatient discharge, outpatient/emergency submit).
+- [`interventions/`](./interventions/README.md) (`client.claimsAndPreAuths.interventions`) — add, restore, retire, and switch claim interventions.
+- [`preauths/`](./preauths/README.md) (`client.claimsAndPreAuths.preauths`) — fetch, create (multipart), cancel, remove diagnosis, and remove doctor on preauthorizations.
+- [`eclaims-emergency/`](./eclaims-emergency/README.md) (`client.claimsAndPreAuths.emergency`) — create emergency claims, manage emergency claim doctors, and fetch/add emergency protocols.
+- [`ePrescriptions/`](./ePrescriptions/README.md) (`client.claimsAndPreAuths.ePrescriptions`) — preview prescriptions, create prescriptions, record dispenses, and remove prescription doctors.
 
 The folder is intentionally organized as a namespace rather than as one flat
 module. The upstream documentation groups multiple claim and pre-authorization
@@ -278,6 +283,11 @@ Read the detailed module documentation here:
 
 - [Eligibility API README](./eligibility/README.md)
 - [Billing API README](./billing/README.md)
+- [General eClaims API README](./eclaims/README.md)
+- [Interventions API README](./interventions/README.md)
+- [Preauths API README](./preauths/README.md)
+- [Emergency Claims API README](./eclaims-emergency/README.md)
+- [ePrescriptions API README](./ePrescriptions/README.md)
 
 That document contains endpoint-by-endpoint usage, request parameter tables,
 response notes, error handling details, workflow guidance, and type-safety

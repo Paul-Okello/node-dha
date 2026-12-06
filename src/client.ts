@@ -2,6 +2,7 @@ import { Authentication } from "./auth/authentication";
 import { ClaimsAndPreAuths } from "./claims-and-preAuths/claims-and-pre-auths";
 import type { DhaConfig } from "./config";
 import { defineConfig } from "./config";
+import { ConsentApi } from "./consent/consent";
 import { HttpClient } from "./core/http-client";
 import { Registries } from "./registries";
 import { SharedHealthRecord } from "./shr/shared-health-record";
@@ -10,6 +11,7 @@ export class DhaClient {
 	readonly http: HttpClient;
 	readonly auth: Authentication;
 	readonly claimsAndPreAuths: ClaimsAndPreAuths;
+	readonly consent: ConsentApi;
 	readonly shr: SharedHealthRecord;
 	readonly registries: Registries;
 
@@ -20,6 +22,7 @@ export class DhaClient {
 
 		this.auth = new Authentication(this.http, config);
 		this.claimsAndPreAuths = new ClaimsAndPreAuths(this.http);
+		this.consent = new ConsentApi(this.http);
 		this.shr = new SharedHealthRecord(this.http);
 		this.registries = new Registries(this.http);
 	}

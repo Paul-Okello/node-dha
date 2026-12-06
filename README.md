@@ -62,14 +62,19 @@ tariffs, are converted to numbers when they parse. Non-2xx responses still throw
 ## Claims and pre-authorization APIs
 
 The eClaims and Preauth namespace is exposed as `client.claimsAndPreAuths`.
-It contains two modules:
+It contains seven modules:
 
-- **Eligibility** implements all seven documented eligibility operations: facility
+- **Eligibility** (`client.claimsAndPreAuths.eligibility`) implements all seven documented eligibility operations: facility
   bed occupancy, patient SHA eligibility, parent benefits coverage, sub-benefits
   coverage, benefit interventions, utilization balances, and POMSF balances.
-- **Billing** implements all thirteen documented billing operations: POMSF coverage
+- **Billing** (`client.claimsAndPreAuths.billing`) implements all thirteen documented billing operations: POMSF coverage
   selection, POMSF tariffs and rates, claim attachments, claim diagnoses, claim line
   items, and provider and payer claim previews.
+- **General eClaims** (`client.claimsAndPreAuths.eclaims`) implements virtual claim creation (start visit consent), claim closing, inpatient discharge, and outpatient/emergency claim submission.
+- **Interventions** (`client.claimsAndPreAuths.interventions`) implements adding, restoring, retiring, and switching claim interventions.
+- **Preauths** (`client.claimsAndPreAuths.preauths`) implements fetching, creating (multipart), cancelling, and removing diagnoses/doctors from preauthorizations.
+- **Emergency** (`client.claimsAndPreAuths.emergency`) implements emergency claim creation, emergency doctor management, and fetching/adding emergency protocols.
+- **ePrescriptions** (`client.claimsAndPreAuths.ePrescriptions`) implements prescription preview, creation, dispensing, and doctor removal.
 
 ```ts
 const eligibility =
@@ -85,6 +90,52 @@ Detailed documentation lives in:
 - [Claims and Pre-Authorization README](src/claims-and-preAuths/README.md)
 - [Eligibility API README](src/claims-and-preAuths/eligibility/README.md)
 - [Billing API README](src/claims-and-preAuths/billing/README.md)
+- [General eClaims API README](src/claims-and-preAuths/eclaims/README.md)
+- [Interventions API README](src/claims-and-preAuths/interventions/README.md)
+- [Preauths API README](src/claims-and-preAuths/preauths/README.md)
+- [Emergency Claims API README](src/claims-and-preAuths/eclaims-emergency/README.md)
+- [ePrescriptions API README](src/claims-and-preAuths/ePrescriptions/README.md)
+
+## Consent APIs
+
+The DHA Consent namespace is exposed as `client.consent` (`ConsentApi`) and
+covers seven API groups (23 endpoints):
+
+- **Authorizations** (`client.consent.authorizations`) — create OTP or
+  biometrics authorizations, retrieve existing authorizations, and reject
+  pending biometrics authorizations.
+- **Status Callbacks** (`client.consent.statusCallbacks`) — create tenants and
+  manage callback endpoints and operations.
+- **Send OTP** (`client.consent.sendOtp`) — send visit and discharge OTPs.
+- **Get OTP Contact** (`client.consent.getOtpContact`) — fetch beneficiary
+  contacts and contact IDs.
+- **OTP Whitelist** (`client.consent.otpWhitelist`) — submit multipart OTP
+  whitelist requests and query whitelist status.
+- **Minor Biometrics** (`client.consent.minorBiometrics`) — dispatch and read
+  minor fingerprint matches.
+- **Minor Biometrics Enrollment** (`client.consent.minorBiometricsEnrollment`)
+  — enroll, verify, and check minor fingerprint enrollment status.
+
+```ts
+const auth = await client.consent.authorizations.createAuthorization({
+	accessToken: token.access_token,
+	patientId: "CR2594484249725-2",
+	serviceType: "OUTPATIENT",
+	otp: "123456",
+	interventions: ["SHA-19-404"],
+});
+```
+
+Detailed documentation lives in:
+
+- [Consent APIs README](src/consent/README.md)
+- [Authorizations API README](src/consent/authorizations/README.md)
+- [Status Callbacks API README](src/consent/status-callbacks/README.md)
+- [Send OTP API README](src/consent/send-otp/README.md)
+- [Get OTP Contact API README](src/consent/get-otp-contact/README.md)
+- [OTP Whitelist API README](src/consent/otp-whitelist/README.md)
+- [Minor Biometrics API README](src/consent/minor-biometrics/README.md)
+- [Minor Biometrics Enrollment API README](src/consent/minor-biometrics-enrollment/README.md)
 
 ## Shared Health Record APIs
 
