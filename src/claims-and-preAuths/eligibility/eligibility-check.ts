@@ -47,9 +47,11 @@ export interface CheckPatientShaEligibilityParams
 	 * Type of patient identifier supplied.
 	 *
 	 * Serialized as `identification_type`. Prefer `ClientRegistry ID` whenever
-	 * the CR ID is available.
+	 * the CR ID is available. Accepts any of {@link patientIdentificationTypes}
+	 * as well as additional strings supported in UAT/production (such as
+	 * `"Passport"`).
 	 */
-	identificationType: PatientIdentificationType;
+	identificationType: PatientIdentificationType | (string & {});
 }
 
 /**

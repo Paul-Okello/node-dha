@@ -217,6 +217,74 @@ describe("consent.authorizations", () => {
 		expect(result.extraUpstreamField).toBe("preserved");
 	});
 
+	it("supports typed biometrics and minors-biometrics payloads on createAuthorization", async () => {
+		const { client, requests } = createMockClient(() =>
+			jsonResponse(sampleAuthorization),
+		);
+
+		await client.consent.authorizations.createAuthorization({
+			accessToken: "access-token",
+			mode: "biometrics",
+			patientId: "CR2594484249725-2",
+			serviceType: "OUTPATIENT",
+			interventions: ["SHA-19-404"],
+			agentId: "agent-1",
+			authorizingDeviceOs: "android",
+			ekycProviderId: "ekyc-1",
+			workstationId: "ws-1",
+			deviceId: "FP-01",
+		});
+
+		expect(requests[0]?.body).toEqual({
+			patient_id: "CR2594484249725-2",
+			service_type: "OUTPATIENT",
+			interventions: ["SHA-19-404"],
+			agent_id: "agent-1",
+			authorizing_device_os: "android",
+			ekyc_provider_id: "ekyc-1",
+			workstation_id: "ws-1",
+			device_id: "FP-01",
+		});
+
+		await client.consent.authorizations.createAuthorization({
+			accessToken: "access-token",
+			mode: "minors-biometrics",
+			patientId: "CR2594484249725-2",
+			interventions: ["SHA-19-404"],
+			matchId: "match-1",
+			isBiometricsDischargeAuthorization: false,
+			isEmergency: false,
+		});
+
+		expect(requests[1]?.body).toEqual({
+			patient_id: "CR2594484249725-2",
+			interventions: ["SHA-19-404"],
+			match_id: "match-1",
+			is_biometrics_discharge_authorization: false,
+			is_emergency: false,
+		});
+	});
+
+	it("accepts custom identification types such as Passport on Eligibility", async () => {
+		const { client, requests } = createMockClient(() =>
+			jsonResponse({
+				requestIdNumber: "A1234567",
+				requestIdType: 1,
+				isAlive: true,
+			}),
+		);
+
+		const eligibility =
+			await client.claimsAndPreAuths.eligibility.checkPatientShaEligibility({
+				accessToken: "access-token",
+				identificationNumber: "A1234567",
+				identificationType: "Passport",
+			});
+
+		expect(requests[0]?.url).toContain("identification_type=Passport");
+		expect(eligibility.requestIdNumber).toBe("A1234567");
+	});
+
 	it("supports raw biometrics payloads on createAuthorization", async () => {
 		const { client, requests } = createMockClient(() =>
 			jsonResponse(sampleAuthorization),

@@ -2,6 +2,7 @@ export { Authorizations } from "./authorizations";
 export {
 	createAuthorization,
 	type CreateAuthorizationParams,
+	type CreateBiometricsAuthorizationParams,
 	type CreateOtpAuthorizationParams,
 	type CreateRawAuthorizationParams,
 } from "./create";
