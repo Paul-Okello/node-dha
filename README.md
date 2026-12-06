@@ -178,6 +178,10 @@ const outcome = await client.registries.clientRegistry.findPatient({
 });
 ```
 
+## Implementation Guides
+
+- [SHA-Live Patient Registration, Consent & Eligibility Guide](docs/sha-live-registration-guide.md) — end-to-end guide covering all-ID-type registry search, masked match selection, consent-gated unmasking, biometric capture (adults & minors), outage fallback & reconciliation, PHC/SHIF/POMSF eligibility & balances, and OTP whitelisting.
+
 ## Verification
 
 ```bash
