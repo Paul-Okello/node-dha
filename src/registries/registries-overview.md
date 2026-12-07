@@ -1940,3 +1940,127 @@ https://ilm-dev.dha.go.ke/uat-middleware/api/v1
 **Important implementation distinction:** These are registry lookup endpoints. They retrieve records; the three documented operations do not create, update, or delete registry records.
 
 For production integration, validate the actual UAT responses against runtime schemas and confirm the undocumented error formats, enum values, nullability rules, and search behaviour with DHA before treating this reference as a complete contract.
+
+---
+
+# 13. Using These Endpoints via `@crucibel/node-dha`
+
+Sections 1–12 describe the raw HTTP contract. The SDK already implements all of
+it under `client.registries`, so none of the fetch, query-string, or
+error-handling code shown in section 9 needs to be written by hand.
+
+## 13.1 Setup
+
+```ts
+import { createDhaClient } from "@crucibel/node-dha";
+
+const client = createDhaClient({
+	baseUrl: "https://ilm-dev.dha.go.ke/uat-middleware",
+	clientId: process.env.DHA_CLIENT_ID!,
+	clientSecret: process.env.DHA_CLIENT_SECRET!,
+	facility: { id: "FID-...", idType: "fid" },
+});
+
+const token = await client.auth.authenticate();
+```
+
+## 13.2 Endpoint map
+
+| Section | Raw endpoint             | SDK call                                                                            |
+| ------- | ------------------------ | ----------------------------------------------------------------------------------- |
+| 2       | `GET /patients`          | `client.registries.clientRegistry.findPatient` / `getPatientRecord`                 |
+| 3       | `GET /professionals`     | `client.registries.healthWorkerRegistry.findPractitioner` / `getPractitionerRecord` |
+| 4       | `GET /facilities/search` | `client.registries.facilityRegistry.findFacilities` / `searchFacilities`            |
+
+`find*` methods never throw for expected results — they return a
+`RegistryOutcome` union so callers can render not-found or outage states
+without try/catch. `get*`/`search*` return the record(s) and throw
+`DhaApiError` on failure. Authentication failures (401/403) are always thrown
+as `DhaApiError` from both families, so a stale token can be refreshed and the
+call retried.
+
+## 13.3 Outcome handling (Client Registry)
+
+```ts
+const outcome = await client.registries.clientRegistry.findPatient({
+	accessToken: token.access_token,
+	identificationNumber: "1000001722",
+	identificationType: "National ID",
+	timeoutMs: 8_000, // optional; default 10s
+});
+
+switch (outcome.status) {
+	case "found": {
+		const patient = outcome.value; // ClientRegistryPatient
+		break;
+	}
+	case "not_found":
+		// registry returned "zero results found"
+		break;
+	case "identifier_mismatch":
+		// a record came back but does not carry the searched number
+		break;
+	case "invalid_request":
+		// other 400s, e.g. an unsupported identification type
+		break;
+	case "unavailable":
+		// outcome.reason: "timeout" | "network" | "server_error"
+		// safe point for the emergency manual-registration path
+		break;
+}
+```
+
+`identifier_mismatch` guards against the UAT behaviour where a lookup returns a
+record whose `identification_number`/`other_identifications` do not contain the
+searched number — the SDK treats that record as unusable instead of returning
+it.
+
+## 13.4 Health Worker Registry
+
+```ts
+const outcome = await client.registries.healthWorkerRegistry.findPractitioner({
+	accessToken: token.access_token,
+	identificationNumber: "A012345",
+	identificationType: "National ID",
+	regulator: "KMPDC", // KMPDC | COC | NCK | PPB — required in practice
+});
+```
+
+In addition to the shared outcomes, this lookup can return
+`status: "regulator_mismatch"` when the record's `licensing_body` names a
+different regulator than requested (the National ID lookup ignores `regulator`
+server-side, so the SDK checks the returned record itself).
+
+## 13.5 Facility Registry
+
+```ts
+// By identifier + type
+const byCode = await client.registries.facilityRegistry.findFacilities({
+	accessToken: token.access_token,
+	identifier: "FAC-12345",
+	identifierType: "fr-code", // mfl | license-number | fr-code | registration-number | fid
+});
+
+// Or by name (identifier/identifierType must be omitted)
+const byName = await client.registries.facilityRegistry.findFacilities({
+	accessToken: token.access_token,
+	name: "Example Health Centre",
+});
+```
+
+The endpoint returns an array — `found` carries `FacilityRegistryFacility[]`
+(which can hold several facilities for a name search), and an empty array maps
+to `not_found`. The param types enforce "identifier with its type, or a name"
+at compile time, matching the undocumented search rules flagged in section 10.
+
+## 13.6 Behaviour already covered by the SDK
+
+| Concern from this reference                 | How the SDK handles it                                                                                                                                                       |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Query parameters, not bodies (§1.3)         | All three methods build `GET` requests with serialized query strings                                                                                                         |
+| Identifier types (§2–4)                     | Exported const arrays: `clientRegistryIdentificationTypes`, `practitionerIdentificationTypes`, `practitionerRegulators`, `facilityIdentifierTypes` — params are typed unions |
+| Optional/nullable fields (§8.2)             | Response schemas mark fields `.nullable().optional()`; `null` values DHA sends are preserved                                                                                 |
+| Mixed casing (§8.1)                         | Wire names are kept verbatim: `snake_case` for patient/practitioner, `camelCase` for facility — map to your domain model in a separate layer                                 |
+| Unknown/extra fields                        | Schemas are loose: every property DHA adds is kept on the returned record                                                                                                    |
+| Error bodies with no documented schema (§7) | Parsed best-effort into `DhaApiError.parsedError`; status + body always retained                                                                                             |
+| Retries/timeouts (§7.2)                     | Per-call `timeoutMs` (default 10s) and `signal`; timeouts surface as `unavailable` with `reason: "timeout"`; caller cancellation throws `DhaNetworkError` instead            |

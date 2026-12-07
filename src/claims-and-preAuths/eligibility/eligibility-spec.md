@@ -1829,6 +1829,101 @@ The resulting SDK schemas should reflect the actual API responses rather than as
 
 ---
 
+# 14. Using These Endpoints via `@crucibel/node-dha`
+
+Sections 1–13 describe the raw HTTP contract. The SDK implements all seven
+operations under `client.claimsAndPreAuths.eligibility`, so none of the fetch,
+header, or response-parsing code shown in the earlier sections needs to be
+written by hand.
+
+## 14.1 Setup
+
+```ts
+import { createDhaClient } from "@crucibel/node-dha";
+
+const client = createDhaClient({
+	baseUrl: "https://ilm-dev.dha.go.ke/uat-middleware",
+	clientId: process.env.DHA_CLIENT_ID!,
+	clientSecret: process.env.DHA_CLIENT_SECRET!,
+	// Sent as X-Facility-Id / X-Facility-Id-Type on every request (§2.2).
+	facility: { id: "FID-...", idType: "fid" },
+});
+
+const token = await client.auth.authenticate();
+```
+
+## 14.2 Endpoint map
+
+| Section | Raw endpoint                                    | SDK call                         |
+| ------- | ----------------------------------------------- | -------------------------------- |
+| 3       | `GET /facilities/{facilityCode}/beds/occupancy` | `getFacilityBedOccupancy`        |
+| 4       | `GET /patients/benefits`                        | `getPatientBenefitsCoverage`     |
+| 5       | `GET /patients/benefits/interventions`          | `getPatientBenefitInterventions` |
+| 6       | `GET /patients/benefits/utilization`            | `getPatientUtilizationBalances`  |
+| 7       | `GET /patients/eligibility`                     | `checkPatientShaEligibility`     |
+| 8       | `GET /patients/pomsf-balances`                  | `getPatientPomsfBalances`        |
+| 9       | `GET /patients/sub-benefits`                    | `getPatientSubBenefitsCoverage`  |
+
+All seven throw `DhaApiError` on failure — the documented 400/401/403 error
+bodies (§10) are parsed into `error.parsedError`, and each operation exports an
+exact error-status union plus descriptions (e.g.
+`checkPatientShaEligibilityErrorDescriptions`).
+
+## 14.3 Examples
+
+```ts
+const eligibility =
+	await client.claimsAndPreAuths.eligibility.checkPatientShaEligibility({
+		accessToken: token.access_token,
+		identificationNumber: "CR2594484249725-2",
+		// Prefer ClientRegistry ID; the union is open so values such as
+		// "Passport" compile too.
+		identificationType: "ClientRegistry ID",
+	});
+
+// schemes[] carries schemeName, memberType, coverage
+// (status/startDate/endDate/reason/message/possibleSolution), policy
+// (number/startDate/endDate), principalContributor, isAlive,
+// facilityBiometricsEnforced, and whitelistedForOTP.
+for (const scheme of eligibility.schemes ?? []) {
+	console.log(
+		scheme.schemeName,
+		scheme.coverage?.status,
+		scheme.policy?.number,
+		scheme.policy?.endDate,
+	);
+}
+
+const pomsf =
+	await client.claimsAndPreAuths.eligibility.getPatientPomsfBalances({
+		accessToken: token.access_token,
+		patientId: "CR2594484249725-2",
+		policyYear: "2026", // optional
+		principalMemberNumber: "PM-123", // optional; scope to principal for dependants
+	});
+
+const beds = await client.claimsAndPreAuths.eligibility.getFacilityBedOccupancy(
+	{
+		accessToken: token.access_token,
+		facilityCode: "FID-47-108521-3", // URI-encoded by the SDK
+	},
+);
+```
+
+## 14.4 Behaviour already covered by the SDK
+
+| Concern from this reference                                  | How the SDK handles it                                                                                  |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| Facility headers `X-Facility-Id`/`X-Facility-Id-Type` (§2.2) | Auto-sent from `config.facility` on every call; a per-call `facility` param overrides it                |
+| Bearer token (§2.1)                                          | Pass `accessToken` per call; token lifecycle stays explicit                                             |
+| snake_case / camelCase param names                           | SDK accepts camelCase params and serializes the documented wire names                                   |
+| Numeric strings in responses (tariffs, etc.)                 | Coerced to numbers where the schema expects numbers                                                     |
+| Unknown/extra fields                                         | Schemas are loose — everything DHA sends is preserved                                                   |
+| Schema drift                                                 | A successful response that fails validation is still returned and reported via `config.onResponseIssue` |
+| Cancellation                                                 | Every call accepts `signal?: AbortSignal`                                                               |
+
+---
+
 # References
 
 ## Official AfyaConnect API Documentation

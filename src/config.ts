@@ -13,6 +13,11 @@ export interface DhaConfig {
 
 	/**
 	 * Optional base URL for the separate terminology service.
+	 *
+	 * Endpoints are called under
+	 * `{terminologyBaseUrl}/api/v1/terminology-service/...`. Defaults to the
+	 * documented `https://ilm-dev.dha.go.ke/adapter/facade/hie` when unset —
+	 * set it explicitly for UAT and production.
 	 */
 	terminologyBaseUrl?: string;
 

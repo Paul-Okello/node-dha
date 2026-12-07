@@ -185,6 +185,24 @@ export type * from "./registries";
 export * as registriesSchemas from "./schemas/registries";
 
 export {
+	DEFAULT_TERMINOLOGY_BASE_URL,
+	getDosageForms,
+	getGenericConcepts,
+	getProductCatalog,
+	getProductPackages,
+	getProducts,
+	getRoutesOfAdministration,
+	getUnitsOfMeasure,
+	kemlStatuses,
+	ProductCatalogue,
+	TerminologyService,
+} from "./terminology-service";
+
+export type * from "./terminology-service";
+
+export * as terminologyServiceSchemas from "./schemas/terminology-service";
+
+export {
 	accessTokenSchema,
 	tokenErrorSchema,
 } from "./schemas/auth/token";
